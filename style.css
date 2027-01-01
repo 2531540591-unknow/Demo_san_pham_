@@ -1,0 +1,776 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* [SỬA] Nền xanh nước biển nhạt tươi mát lấy cảm hứng từ ảnh mẫu (chủ đề mặt hồ mê cung) */
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  background-color: #e0f2fe;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(56, 189, 248, 0.30) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(16, 185, 129, 0.18) 0px, transparent 44%),
+    radial-gradient(at 50% 95%, rgba(14, 165, 233, 0.22) 0px, transparent 52%),
+    linear-gradient(to right, rgba(2, 132, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+  color: #0c4a6e;
+  padding: 28px 18px 44px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+/* [SỬA] Header nổi bật với dải băng xanh dương tươi tắn giống băng tiêu đề trong ảnh mẫu */
+header {
+  /* [SỬA] Kéo dài nền trắng của phần tiêu đề, logo và mô tả ra hết chiều ngang màn hình, vẫn giữ nội dung căn trái */
+  text-align: left;
+  width: 100%;
+  margin: 0 0 22px 0;
+  padding: 26px 32px 22px;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24px;
+  border: 2px solid #bae6fd;
+  box-shadow:
+    0 14px 32px -10px rgba(2, 132, 199, 0.18),
+    0 2px 0 0 rgba(255, 255, 255, 0.9) inset;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 40%, #22c55e 75%, #facc15 100%);
+}
+
+/* [MỚI] Bố cục đặt Logo kế bên Tiêu đề */
+.header-title-row {
+  display: flex;
+  align-items: center;
+  /* [SỬA] Căn Logo và Tiêu đề về bên trái */
+  justify-content: flex-start;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.product-logo {
+  flex-shrink: 0;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px -2px rgba(2, 132, 199, 0.30);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+.product-logo:hover {
+  transform: rotate(-6deg) scale(1.08);
+  box-shadow: 0 10px 20px -4px rgba(14, 165, 233, 0.45);
+}
+
+/* [SỬA] Tiêu đề tông xanh biển đậm hiện đại, hài hòa với nền */
+header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  background: linear-gradient(100deg, #0369a1 0%, #0284c7 50%, #0d9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.subtitle strong {
+  color: #0369a1;
+  font-weight: 700;
+}
+
+/* [MỚI] Định dạng cho phần mô tả ngắn gọn ở đầu trang */
+.header-desc {
+  /* [SỬA] Cho phần mô tả co giãn hài hòa theo nền trắng kéo dài hết chiều ngang của header */
+  max-width: 100%;
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 12px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #334155;
+  background: rgba(240, 249, 255, 0.85);
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+}
+
+.header-desc strong {
+  color: #0369a1;
+  font-weight: 600;
+}
+
+#gridSizeText {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+/* Thanh nút bấm */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 8px;
+  border-radius: 16px;
+  border: 1.5px solid #bae6fd;
+  box-shadow: 0 6px 18px -6px rgba(2, 132, 199, 0.12);
+}
+
+/* [SỬA] Nút bấm bo tròn mềm mại, tươi sáng và có phản hồi nảy mượt mà */
+.btn {
+  border: none;
+  padding: 9px 18px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -4px rgba(2, 132, 199, 0.28);
+  filter: brightness(1.06);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-blue   { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+.btn-green  { background: linear-gradient(135deg, #4ade80, #16a34a); }
+.btn-purple { background: linear-gradient(135deg, #818cf8, #4f46e5); }
+.btn-gray   { background: linear-gradient(135deg, #64748b, #475569); }
+.btn-red    { background: linear-gradient(135deg, #f87171, #dc2626); }
+/* [MỚI] Màu cho nút Mê cung ngẫu nhiên */
+.btn-orange { background: linear-gradient(135deg, #fbbf24, #d97706); }
+/* [MỚI] Màu cho nút Áp dụng lưới */
+.btn-teal   { background: linear-gradient(135deg, #2dd4bf, #0d9488); padding: 7px 14px; font-size: 13px; border-radius: 10px; }
+/* [SỬA] Chỉnh kích thước nút Dừng chạy & Tiếp tục đồng bộ cạnh nút Áp dụng lưới */
+.btn-dark   { background: linear-gradient(135deg, #334155, #0f172a); padding: 7px 14px; font-size: 13px; border-radius: 10px; }
+.btn-amber  { background: linear-gradient(135deg, #f59e0b, #b45309); padding: 7px 14px; font-size: 13px; border-radius: 10px; }
+
+/* [SỬA] Thanh tùy chọn bo tròn, viền xanh da trời dịu mắt */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px 26px;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px 24px;
+  border-radius: 18px;
+  border: 1.5px solid #bae6fd;
+  box-shadow: 0 6px 20px -6px rgba(2, 132, 199, 0.12);
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.checkbox-label, .speed-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #0284c7;
+  cursor: pointer;
+}
+
+.speed-control input[type="range"] {
+  width: 120px;
+  accent-color: #0284c7;
+  cursor: pointer;
+}
+
+#speedValue {
+  display: inline-block;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 2px 9px;
+  border-radius: 8px;
+  min-width: 56px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* [MỚI] Ô nhập giới hạn thời gian (giây) */
+.time-limit-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+/* [MỚI] Ô nhập kích thước hàng/cột và thông báo lỗi */
+.grid-size-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.size-input {
+  width: 62px;
+  padding: 6px 8px;
+  border: 1.5px solid #7dd3fc;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: #0369a1;
+  background: #f0f9ff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.size-input:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+}
+
+/* [MỚI] Định dạng ô chọn mức độ khó mê cung */
+.difficulty-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.difficulty-select {
+  padding: 6px 10px;
+  border: 1.5px solid #7dd3fc;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0369a1;
+  background: #f0f9ff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.difficulty-select:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+}
+
+.grid-error {
+  text-align: center;
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1.5px solid #fecaca;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  max-width: 640px;
+  margin: 0 auto 16px;
+  box-shadow: 0 4px 12px -2px rgba(220, 38, 38, 0.12);
+}
+
+/* [SỬA] Chú thích màu sắc dạng thẻ pill sáng đẹp */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 22px;
+  color: #0f172a;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #bae6fd;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.08);
+  font-weight: 500;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.legend span:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(2, 132, 199, 0.14);
+}
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.swatch.start   { background: linear-gradient(135deg, #fde047, #eab308); }
+.swatch.goal    { background: linear-gradient(135deg, #fb7185, #e11d48); }
+.swatch.wall    { background: linear-gradient(135deg, #334155, #1e293b); }
+.swatch.visited { background: linear-gradient(135deg, #fef08a, #fde047); }
+.swatch.path    { background: linear-gradient(135deg, #4ade80, #16a34a); }
+
+/* Lưới mê cung */
+.boards-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+/* [SỬA] Khung bản đồ mê cung bo tròn mềm mại như khung tranh hồ nước trong ảnh mẫu */
+.board-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 18px 20px 20px;
+  border-radius: 24px;
+  border: 2px solid #bae6fd;
+  box-shadow: 0 16px 36px -12px rgba(2, 132, 199, 0.20);
+  text-align: center;
+}
+
+.board-card h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-bottom: 13px;
+  color: #0369a1;
+  letter-spacing: -0.1px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* [SỬA] Lưới mê cung tông xanh nước biển tươi mát, đường đi trắng xanh nhạt bo tròn giống ảnh mẫu */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(16, 36px);
+  grid-template-rows: repeat(12, 36px);
+  gap: 2px;
+  background-color: #cbd5e1;
+  border: 4px solid #1e293b;
+  border-radius: 16px;
+  padding: 4px;
+  box-shadow: inset 0 2px 10px rgba(2, 132, 199, 0.18);
+  touch-action: none;
+  user-select: none;
+}
+
+/* Khi ở chế độ so sánh 2 bảng, thu nhỏ ô một chút cho vừa màn hình */
+.compare-mode .grid {
+  grid-template-columns: repeat(16, 32px);
+  grid-template-rows: repeat(12, 32px);
+}
+
+.cell {
+  background-color: #f0f9ff;
+  border-radius: 7px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.cell:hover:not(.wall):not(.start):not(.goal) {
+  background-color: #e0f2fe;
+}
+
+/* [SỬA] Tường mê cung sắc nét tông xanh slate đậm hiện đại, tương phản cao giống ảnh mẫu */
+/* [SỬA] Đồng nhất màu nền phẳng cho tường để 4 cạnh tường biên liền mạch, không bị lằn ô dày mỏng khác nhau */
+.cell.wall {
+  background: #1e293b;
+  box-shadow: none;
+  position: relative;
+}
+
+/* [MỚI] Nối liền các ô tường kế cận để tạo thành bức tường liền mạch (vẫn dựng/xóa từng ô bình thường) */
+.cell.wall.wall-top {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.cell.wall.wall-bottom {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.cell.wall.wall-left {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.cell.wall.wall-right {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.cell.wall.wall-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -2px;
+  width: 2px;
+  background: #1e293b;
+  pointer-events: none;
+  z-index: 1;
+}
+.cell.wall.wall-bottom::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: #1e293b;
+  pointer-events: none;
+  z-index: 1;
+}
+/* [MỚI] Lấp đúng ô vuông góc 2x2 khi 2 ô tường nối cả ngang và dọc (tránh chấm trắng ở giao điểm) */
+.cell.wall.wall-right.wall-bottom::after {
+  bottom: -2px;
+}
+
+/* [SỬA] Ô xuất phát tông vàng tươi nổi bật */
+.cell.start {
+  background: linear-gradient(145deg, #fde047, #eab308);
+  color: #fff;
+  font-size: 20px;
+  cursor: grab;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(234, 179, 8, 0.45);
+}
+
+/* [SỬA] Ô đích/lối thoát tông đỏ san hô nổi bật */
+.cell.goal {
+  background: linear-gradient(145deg, #fb7185, #e11d48);
+  color: #fff;
+  font-size: 20px;
+  cursor: grab;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45), 0 0 10px rgba(225, 29, 72, 0.35);
+}
+
+/* [MỚI] Hiệu ứng xuất hiện mượt cho ô đã duyệt */
+@keyframes visitedPop {
+  0% { transform: scale(0.75); opacity: 0.65; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cell.visited {
+  background: linear-gradient(145deg, #fef9c3, #fde047);
+  box-shadow: inset 0 0 0 1px rgba(234, 179, 8, 0.35);
+  animation: visitedPop 0.2s ease-out;
+}
+
+/* [SỬA] Đường đi ngắn nhất tông xanh lá lá sen tươi sáng */
+.cell.path {
+  background: linear-gradient(145deg, #4ade80, #16a34a);
+  color: #fff;
+  box-shadow: 0 0 8px rgba(22, 163, 74, 0.4);
+}
+
+/* [MỚI] Icon Con chuột đang di chuyển tìm đường thoát khỏi mê cung */
+.cell.mouse-moving {
+  font-size: 20px;
+}
+
+/* Chỉ số g, h, f bên trong ô */
+.cost-info {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 8px;
+  font-weight: 600;
+  color: #334155;
+  pointer-events: none;
+}
+
+.cell.path .cost-info {
+  color: #f0fdf4;
+}
+
+.cost-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1px;
+}
+
+.cost-f {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* Ẩn chỉ số g, h, f khi bỏ tick checkbox */
+.hide-costs .cost-info {
+  display: none;
+}
+
+/* [MỚI] Định dạng dòng thông báo chúc mừng khi con chuột thoát khỏi mê cung */
+@keyframes winPopIn {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.win-banner {
+  max-width: 680px;
+  margin: -6px auto 22px;
+  padding: 13px 22px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #166534;
+  background: linear-gradient(135deg, #dcfce7 0%, #fef9c3 100%);
+  border: 2px solid #4ade80;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px -8px rgba(22, 163, 74, 0.25);
+  animation: winPopIn 0.3s ease-out;
+}
+
+/* [MỚI] Trạng thái cảnh báo khi con chuột không tìm được đường ra */
+.win-banner.fail {
+  color: #991b1b;
+  background: linear-gradient(135deg, #fee2e2 0%, #ffedd5 100%);
+  border-color: #f87171;
+  box-shadow: 0 10px 24px -8px rgba(220, 38, 38, 0.22);
+}
+
+/* [SỬA] Bảng thống kê bo tròn đồng bộ tông xanh nước biển tươi sáng */
+.stats-panel {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px 24px;
+  border-radius: 22px;
+  border: 2px solid #bae6fd;
+  box-shadow: 0 14px 32px -10px rgba(2, 132, 199, 0.16);
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.stats-panel h3 {
+  font-size: 17.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: #0369a1;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid #bae6fd;
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: center;
+  border-bottom: 1px solid #e0f2fe;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+th {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.2px;
+}
+
+tbody tr {
+  background-color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f0f9ff;
+}
+
+tbody tr:hover {
+  background-color: #e0f2fe;
+}
+
+
+/* [MỚI] Các hiệu ứng trực quan sinh động cho mê cung (chỉ thêm CSS, không thay đổi logic hay bố cục) */
+@keyframes startPulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 0 0 8px rgba(234, 179, 8, 0.45);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 16px rgba(234, 179, 8, 0.85);
+  }
+}
+
+@keyframes goalPulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45), 0 0 8px rgba(225, 29, 72, 0.38);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 16px rgba(225, 29, 72, 0.78);
+  }
+}
+
+@keyframes pathGlow {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.75;
+    box-shadow: 0 0 2px rgba(22, 163, 74, 0.25);
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+    box-shadow: 0 0 14px rgba(34, 197, 94, 0.72);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(22, 163, 74, 0.4);
+  }
+}
+
+@keyframes mouseBounce {
+  0%   { transform: scale(0.85) translateY(2px); }
+  50%  { transform: scale(1.12) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.cell.start {
+  animation: startPulse 1.9s ease-in-out infinite;
+}
+
+.cell.goal {
+  animation: goalPulse 1.9s ease-in-out infinite;
+}
+
+.cell.path {
+  animation: pathGlow 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cell.mouse-moving {
+  animation: mouseBounce 0.25s ease-out;
+  z-index: 2;
+}
+
+.cell:hover:not(.wall):not(.start):not(.goal) {
+  transform: scale(1.06);
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.22);
+}
+
+.board-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.board-card:hover {
+  transform: translateY(-3px);
+  border-color: #7dd3fc;
+  box-shadow: 0 20px 42px -12px rgba(2, 132, 199, 0.26);
+}
+
+
+/* [MỚI] Hiệu ứng Chìa khóa (🔑) ở giữa đường đi và hiệu ứng Mở cửa (🔓) tại lối thoát */
+@keyframes keyFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.7));
+  }
+  50% {
+    transform: translateY(-4px) scale(1.15);
+    filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.95));
+  }
+}
+
+@keyframes keyPop {
+  0%   { transform: scale(1.25); box-shadow: 0 0 18px rgba(250, 204, 21, 0.9); }
+  100% { transform: scale(1); box-shadow: 0 0 8px rgba(22, 163, 74, 0.4); }
+}
+
+@keyframes doorUnlock {
+  0%   { transform: scale(1) rotate(0deg); background: linear-gradient(145deg, #fb7185, #e11d48); }
+  40%  { transform: scale(1.22) rotate(-10deg); background: linear-gradient(145deg, #fde047, #f59e0b); box-shadow: 0 0 22px rgba(250, 204, 21, 0.95); }
+  75%  { transform: scale(1.12) rotate(6deg); background: linear-gradient(145deg, #4ade80, #16a34a); box-shadow: 0 0 18px rgba(34, 197, 94, 0.85); }
+  100% { transform: scale(1) rotate(0deg); background: linear-gradient(145deg, #4ade80, #16a34a); }
+}
+
+.cell.has-key {
+  animation: keyFloat 0.9s ease-in-out infinite;
+  z-index: 3;
+}
+
+.cell.key-collected {
+  animation: keyPop 0.35s ease-out;
+}
+
+.cell.door-opening {
+  animation: doorUnlock 0.45s ease-in-out forwards;
+  z-index: 4;
+}
+
+.cell.door-opened {
+  background: linear-gradient(145deg, #4ade80, #16a34a) !important;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.75) !important;
+}
